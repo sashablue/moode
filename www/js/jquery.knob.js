@@ -104,6 +104,7 @@
                                 || 0,
                     thickness : this.$.data('thickness') || 0.35,
                     lineCap : this.$.data('linecap') || 'round',
+                    inv : this.$.data('inv') || false,
                     width : this.$.data('width') || 200,
                     height : this.$.data('height') || 200,
                     displayInput : this.$.data('displayinput') == null || this.$.data('displayinput'),
@@ -589,7 +590,8 @@
                     var ori = e.originalEvent
                         ,deltaX = ori.detail || ori.wheelDeltaX
                         ,deltaY = ori.detail || ori.wheelDeltaY
-                        ,v = parseInt(s.$.val()) + (deltaX>0 || deltaY>0 ? s.o.step : deltaX<0 || deltaY<0 ? -s.o.step : 0);
+                        ,inv = s.o.inv ? -1 : 1
+                        ,v = parseInt(s.$.val()) + (deltaX>0 || deltaY>0 ? inv * s.o.step : deltaX<0 || deltaY<0 ? -inv * s.o.step : 0);
 
                     if (
                         s.cH

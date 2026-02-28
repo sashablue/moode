@@ -643,7 +643,7 @@ jQuery(document).ready(function($) { 'use strict';
 
     // Volume control knob
     $('.volumeknob').knob({
-		configure: {'fgColor':accentColor},
+		configure: {'fgColor':accentColor, 'inv':true},
         change : function(value) {
 			value = value > GLOBAL.mpdMaxVolume ? GLOBAL.mpdMaxVolume : value;
             setVolume(value, 'knob_change');
